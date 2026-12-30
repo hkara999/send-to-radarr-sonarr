@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Send to Radarr / Sonarr</title>
+  <style>
+    :root {
+      --bg: #f4f5f7; --card: #fff; --text: #1d2330; --muted: #5d6676; --line: #d9dde4;
+      --accent: #2563eb; --good: #17713a; --good-bg: #e3f5ea; --warn: #8a5300; --warn-bg: #fdf0d5;
+      --off: #5d6676; --off-bg: #e8ebf0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171a21; --card: #222733; --text: #e8eaf0; --muted: #a2abbb; --line: #394150;
+        --accent: #6ea0ff; --good: #7fdca0; --good-bg: #173a26; --warn: #f3c56b; --warn-bg: #43330f;
+        --off: #a2abbb; --off-bg: #2e3542;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, "Segoe UI", sans-serif; }
+    main { max-width: 660px; margin: 0 auto; padding: 36px 20px 48px; }
+    header { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+    header img { width: 44px; height: 44px; }
+    h1 { font-size: 22px; margin: 0; }
+    .lead { color: var(--muted); margin: 0 0 22px; }
+    #banner { border-radius: 10px; padding: 12px 16px; margin-bottom: 18px; background: var(--good-bg); color: var(--good); font-weight: 600; }
+    #banner.warn { background: var(--warn-bg); color: var(--warn); }
+    #banner[hidden] { display: none; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    h2 { font-size: 17px; margin: 0; }
+    h2 small { color: var(--muted); font-weight: 400; font-size: 14px; }
+    .status { font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--off-bg); color: var(--off); white-space: nowrap; }
+    .status.found { background: var(--good-bg); color: var(--good); }
+    .status.problem { background: var(--warn-bg); color: var(--warn); }
+    label.field { display: block; font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+    input[type=url] { width: 100%; padding: 8px 10px; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+    input[type=url]:focus-visible, button:focus-visible, input[type=checkbox]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .detail { color: var(--muted); font-size: 13px; margin: 6px 0 0; min-height: 1.5em; }
+    .toggle { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; }
+    .actions { display: flex; align-items: center; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+    button { font: inherit; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    @media (prefers-color-scheme: dark) { button.primary { color: #10141c; } }
+    button:disabled { opacity: 0.6; cursor: default; }
+    #message { font-size: 14px; color: var(--good); }
+    #message.error { color: var(--warn); }
+    .notes { color: var(--muted); font-size: 13px; margin-top: 28px; }
+    .notes p { margin: 0 0 8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icons/icon128.png" alt="">
+      <h1>Send to Radarr / Sonarr</h1>
+    </header>
+    <p class="lead">Select a movie or show title on any page, right-click it, and pick where to look it up.</p>
+
+    <div id="banner" role="status" hidden></div>
+
+    <section class="card" data-app="radarr">
+      <div class="card-head">
+        <h2>Radarr <small>movies</small></h2>
+        <span class="status" data-role="status">Checking…</span>
+      </div>
+      <label class="field" for="radarr-url">Address</label>
+      <input id="radarr-url" type="url" spellcheck="false" autocomplete="off" placeholder="http://localhost:7878">
+      <p class="detail" data-role="detail"></p>
+      <label class="toggle"><input id="radarr-enabled" type="checkbox"> Show Radarr in the right-click menu</label>
+    </section>
+
+    <section class="card" data-app="sonarr">
+      <div class="card-head">
+        <h2>Sonarr <small>TV series</small></h2>
+        <span class="status" data-role="status">Checking…</span>
+      </div>
+      <label class="field" for="sonarr-url">Address</label>
+      <input id="sonarr-url" type="url" spellcheck="false" autocomplete="off" placeholder="http://localhost:8989">
+      <p class="detail" data-role="detail"></p>
+      <label class="toggle"><input id="sonarr-enabled" type="checkbox"> Show Sonarr in the right-click menu</label>
+    </section>
+
+    <div class="actions">
+      <button id="save" class="primary">Save</button>
+      <button id="detect">Look on this computer again</button>
+      <span id="message" role="status"></span>
+    </div>
+
+    <div class="notes">
+      <p>Use the address you open each app with, including any URL base, for example http://nas:7878 or https://media.example.com/radarr. For an app on another machine, your browser will ask you to allow this extension to reach that address.</p>
+      <p>Your addresses are kept in this browser only. This extension talks to nothing except the Radarr and Sonarr addresses above, and never sends your passwords or API keys.</p>
+      <p>Unofficial. Not affiliated with or endorsed by the Radarr or Sonarr projects.</p>
+    </div>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
