@@ -82,7 +82,11 @@ Adds right-click menu entries for selected text that open the user's own Radarr 
 
 **Data usage:** tick none of the data-type boxes. The extension does not collect or transmit user data to the developer or to any third party. Then tick the three certification boxes.
 
-**Privacy policy URL:** the public address where you host `PRIVACY.md`.
+**Privacy policy URL:** https://github.com/hkara999/send-to-radarr-sonarr/blob/main/PRIVACY.md
+
+**Support / contact email:** hkara.wares@gmail.com
+
+**Support URL (optional):** https://github.com/hkara999/send-to-radarr-sonarr/issues
 
 ---
 
@@ -98,7 +102,7 @@ Adds right-click menu entries for selected text that open the user's own Radarr 
 
 1. Sign in to the Developer Dashboard with the Google account that should own the extension. The account's email cannot be changed afterwards.
 2. Pay the one-time developer registration fee and verify the contact email.
-3. Put `PRIVACY.md` somewhere public (a GitHub page or gist, a Google Sites page, your own site) and add a contact email or link to it where marked.
+3. Paste the privacy policy URL above into the Privacy tab (the policy is already public on GitHub, with the contact address filled in).
 4. Optional but worthwhile: add a second screenshot showing the right-click menu itself (1280x800 or 640x400). Avoid movie posters or other artwork you do not own in screenshots.
 5. Press **Submit for review**.
 

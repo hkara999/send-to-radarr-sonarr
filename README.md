@@ -85,6 +85,12 @@ To build the ZIP for the Chrome Web Store (extension files only, written to
 
 The store listing text and images are in [`store/`](store/).
 
+## Contact
+
+Found a problem or have a question? Open an
+[issue](https://github.com/hkara999/send-to-radarr-sonarr/issues) or email
+<hkara.wares@gmail.com>.
+
 ## License
 
 Copyright (C) 2026 hkara999

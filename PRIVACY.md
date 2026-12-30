@@ -1,6 +1,6 @@
 # Privacy policy: Send to Radarr / Sonarr
 
-Last updated: 29 December 2026
+Last updated: 30 December 2026
 
 Send to Radarr / Sonarr is a browser extension that adds right-click menu entries for selected text. Choosing one opens your own Radarr or Sonarr "Add New" page with that text already searched.
 
@@ -31,4 +31,4 @@ Removing the extension deletes everything it stored.
 
 ## Contact
 
-[ADD A CONTACT EMAIL OR LINK HERE BEFORE PUBLISHING]
+Questions about this policy or the extension: email <hkara.wares@gmail.com>, or open an issue at <https://github.com/hkara999/send-to-radarr-sonarr/issues>.
