@@ -93,7 +93,7 @@ Found a problem or have a question? Open an
 
 ## License
 
-Copyright (C) 2026 hkara999
+Copyright (C) 2026 Harry Karamitsos
 
 This program is free software: you can redistribute it and/or modify it under
 the terms of the GNU General Public License, version 3, as published by the
