@@ -84,3 +84,17 @@ To build the ZIP for the Chrome Web Store (extension files only, written to
 ```
 
 The store listing text and images are in [`store/`](store/).
+
+## License
+
+Copyright (C) 2026 hkara999
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License, version 3, as published by the
+Free Software Foundation. It is distributed in the hope that it will be
+useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See [LICENSE](LICENSE)
+for the full text.
+
+Radarr and Sonarr are separate projects with their own licenses and
+trademarks. This extension is unofficial and contains none of their code.
