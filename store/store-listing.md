@@ -69,13 +69,9 @@ Adds right-click menu entries for selected text that open the user's own Radarr 
   ```
   Saves the addresses of the user's Radarr and Sonarr and which of the two should appear in the menu. Stored locally in the browser.
   ```
-- Host permission `http://localhost/*` and `http://127.0.0.1/*`
+- Host permission (the dashboard has one box covering `http://localhost/*`, `http://127.0.0.1/*` and the optional `http://*/*`, `https://*/*`)
   ```
-  Radarr and Sonarr are self-hosted and usually run on the user's own computer. On first run the extension requests the apps' public start pages on localhost (ports 7878 and 8989) to detect which are installed, so the user does not have to configure anything. The same permission lets it see whether a Radarr or Sonarr tab is already open so it can reuse that tab instead of opening a duplicate. No other localhost data is read and nothing is sent elsewhere.
-  ```
-- Optional host permissions `http://*/*` and `https://*/*`
-  ```
-  Never granted at install. Some users run Radarr or Sonarr on another machine (a NAS or server). When such a user types that address into the settings and presses Save, the extension asks the browser for access to that single host only, to verify the address and to reuse an already-open tab. The host cannot be known in advance, which is why the optional pattern is broad; access is requested per host, at the user's action, and can be declined without losing the main feature.
+  Radarr and Sonarr are self-hosted and usually run on the user's own computer. The localhost and 127.0.0.1 permission lets the extension request the apps' public start pages (ports 7878 and 8989) on first run to detect which are installed, and see whether a Radarr or Sonarr tab is already open so it can reuse it. The optional http/https pattern is never granted at install: if the user types the address of a Radarr or Sonarr on another machine (a NAS or server) and presses Save, the extension asks the browser for access to that single host only, to verify the address and reuse its tab. The host cannot be known in advance, which is why the optional pattern is broad. Nothing is sent anywhere else.
   ```
 
 **Are you using remote code?** No. All code is in the package.
